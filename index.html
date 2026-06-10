@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#e879a8">
+  <meta name="description" content="Aura Planner — Your aesthetic personal planner with templates, widgets, and moodboards.">
+  <title>Aura Planner ✦</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23e879a8'/><text x='50' y='62' font-size='50' text-anchor='middle' fill='white'>✦</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ ONBOARDING ============ -->
+  <div class="onboarding" id="onboarding">
+    <div class="onboarding-inner">
+
+      <!-- Step 0: Welcome -->
+      <div class="onboarding-step active" data-step="0">
+        <div class="onboarding-logo">✦</div>
+        <h1>Welcome to Aura Planner</h1>
+        <p>Your aesthetic personal space to plan, dream, and create. Let's set things up — it only takes a moment.</p>
+        <button class="btn btn-primary" onclick="nextOnboarding()">Get Started ✨</button>
+      </div>
+
+      <!-- Step 1: Name -->
+      <div class="onboarding-step" data-step="1">
+        <div class="onboarding-logo">💫</div>
+        <h1>What's your name?</h1>
+        <p>We'll personalize your dashboard with it.</p>
+        <input type="text" id="onb-name" placeholder="Enter your name..." maxlength="30" autocomplete="off">
+        <button class="btn btn-primary" onclick="nextOnboarding()">Continue →</button>
+      </div>
+
+      <!-- Step 2: Template -->
+      <div class="onboarding-step" data-step="2">
+        <div class="onboarding-logo">🎨</div>
+        <h1>Choose a Template</h1>
+        <p>Pick a starting layout. You can customize everything later!</p>
+        <div class="template-grid">
+          <div class="template-card" onclick="selectTemplate('student')">
+            <div class="tpl-icon">🎓</div>
+            <div class="tpl-name">Student Planner</div>
+            <div class="tpl-desc">Timetable, homework, exams, goals</div>
+          </div>
+          <div class="template-card" onclick="selectTemplate('daily')">
+            <div class="tpl-icon">🌤</div>
+            <div class="tpl-name">Daily Planner</div>
+            <div class="tpl-desc">To-dos, priorities, habits, journal</div>
+          </div>
+          <div class="template-card" onclick="selectTemplate('dream')">
+            <div class="tpl-icon">🌸</div>
+            <div class="tpl-name">Dream Life</div>
+            <div class="tpl-desc">Vision board, goals, mood tracking</div>
+          </div>
+          <div class="template-card" onclick="selectTemplate('aesthetic')">
+            <div class="tpl-icon">🎨</div>
+            <div class="tpl-name">Aesthetic Board</div>
+            <div class="tpl-desc">Moodboard, images, inspiration</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============ MAIN APP ============ -->
+  <div id="app" style="display:none">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="greeting">
+        <h2>Hi, <span id="greeting-name">Dreamer</span> ✦</h2>
+        <p id="greeting-date"></p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-icon" onclick="openSettings()" title="Settings">⚙</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <div class="widget-grid" id="widget-grid"></div>
+    </main>
+
+    <!-- FAB -->
+    <div class="fab-container">
+      <button class="fab" onclick="openAddWidget()" title="Add Widget">+</button>
+    </div>
+
+  </div>
+
+  <!-- ============ SETTINGS PANEL ============ -->
+  <div class="settings-overlay" id="settings-overlay" onclick="closeSettings()"></div>
+  <div class="settings-panel" id="settings-panel">
+    <h2>
+      Settings ✦
+      <button class="settings-close" onclick="closeSettings()">✕</button>
+    </h2>
+
+    <!-- Name -->
+    <div class="settings-section">
+      <h4>Your Name</h4>
+      <div class="name-edit-row">
+        <input type="text" id="settings-name" placeholder="Your name..." maxlength="30">
+        <button class="btn btn-small btn-primary" onclick="saveName()">Save</button>
+      </div>
+    </div>
+
+    <!-- Theme -->
+    <div class="settings-section">
+      <h4>Theme</h4>
+      <div class="theme-options">
+        <div class="theme-dot active" data-theme="pastel-pink" onclick="applyTheme('pastel-pink')" title="Pastel Pink"></div>
+        <div class="theme-dot" data-theme="lavender" onclick="applyTheme('lavender')" title="Lavender"></div>
+        <div class="theme-dot" data-theme="beige" onclick="applyTheme('beige')" title="Beige"></div>
+        <div class="theme-dot" data-theme="soft-blue" onclick="applyTheme('soft-blue')" title="Soft Blue"></div>
+      </div>
+    </div>
+
+    <!-- Layout -->
+    <div class="settings-section">
+      <h4>Layout</h4>
+      <div class="layout-options">
+        <button class="layout-btn active" data-layout="normal" onclick="applyLayout('normal')">Normal</button>
+        <button class="layout-btn" data-layout="compact" onclick="applyLayout('compact')">Compact</button>
+        <button class="layout-btn" data-layout="spacious" onclick="applyLayout('spacious')">Spacious</button>
+        <button class="layout-btn" data-layout="centered" onclick="applyLayout('centered')">Centered</button>
+      </div>
+    </div>
+
+    <!-- Widget Toggles -->
+    <div class="settings-section">
+      <h4>Widgets</h4>
+      <div class="widget-toggles">
+        <div class="widget-toggle">
+          <span>✅ To-Do List</span>
+          <label class="toggle-switch"><input type="checkbox" data-widget="todo" onchange="toggleWidget('todo', this.checked)"><span class="toggle-slider"></span></label>
+        </div>
+        <div class="widget-toggle">
+          <span>📅 Calendar</span>
+          <label class="toggle-switch"><input type="checkbox" data-widget="calendar" onchange="toggleWidget('calendar', this.checked)"><span class="toggle-slider"></span></label>
+        </div>
+        <div class="widget-toggle">
+          <span>📝 Notes</span>
+          <label class="toggle-switch"><input type="checkbox" data-widget="notes" onchange="toggleWidget('notes', this.checked)"><span class="toggle-slider"></span></label>
+        </div>
+        <div class="widget-toggle">
+          <span>🕐 Timetable</span>
+          <label class="toggle-switch"><input type="checkbox" data-widget="timetable" onchange="toggleWidget('timetable', this.checked)"><span class="toggle-slider"></span></label>
+        </div>
+        <div class="widget-toggle">
+          <span>📚 Exams</span>
+          <label class="toggle-switch"><input type="checkbox" data-widget="exams" onchange="toggleWidget('exams', this.checked)"><span class="toggle-slider"></span></label>
+        </div>
+        <div class="widget-toggle">
+          <span>🖼 Moodboard</span>
+          <label class="toggle-switch"><input type="checkbox" data-widget="moodboard" onchange="toggleWidget('moodboard', this.checked)"><span class="toggle-slider"></span></label>
+        </div>
+        <div class="widget-toggle">
+          <span>💬 Quotes</span>
+          <label class="toggle-switch"><input type="checkbox" data-widget="quote" onchange="toggleWidget('quote', this.checked)"><span class="toggle-slider"></span></label>
+        </div>
+        <div class="widget-toggle">
+          <span>⭐ Habit Tracker</span>
+          <label class="toggle-switch"><input type="checkbox" data-widget="habits" onchange="toggleWidget('habits', this.checked)"><span class="toggle-slider"></span></label>
+        </div>
+        <div class="widget-toggle">
+          <span>📊 Progress</span>
+          <label class="toggle-switch"><input type="checkbox" data-widget="progress" onchange="toggleWidget('progress', this.checked)"><span class="toggle-slider"></span></label>
+        </div>
+        <div class="widget-toggle">
+          <span>📖 Journal</span>
+          <label class="toggle-switch"><input type="checkbox" data-widget="journal" onchange="toggleWidget('journal', this.checked)"><span class="toggle-slider"></span></label>
+        </div>
+        <div class="widget-toggle">
+          <span>🌈 Mood Tracker</span>
+          <label class="toggle-switch"><input type="checkbox" data-widget="mood" onchange="toggleWidget('mood', this.checked)"><span class="toggle-slider"></span></label>
+        </div>
+        <div class="widget-toggle">
+          <span>🔥 Priorities</span>
+          <label class="toggle-switch"><input type="checkbox" data-widget="priorities" onchange="toggleWidget('priorities', this.checked)"><span class="toggle-slider"></span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Template -->
+    <div class="settings-section">
+      <h4>Change Template</h4>
+      <div class="layout-options">
+        <button class="layout-btn" onclick="selectTemplate('student')">🎓 Student</button>
+        <button class="layout-btn" onclick="selectTemplate('daily')">🌤 Daily</button>
+        <button class="layout-btn" onclick="selectTemplate('dream')">🌸 Dream</button>
+        <button class="layout-btn" onclick="selectTemplate('aesthetic')">🎨 Aesthetic</button>
+      </div>
+    </div>
+
+    <!-- Danger Zone -->
+    <div class="danger-zone">
+      <h4 style="font-size:0.82rem;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.6rem">Danger Zone</h4>
+      <button class="btn-danger" onclick="resetApp()">🗑 Reset Everything</button>
+    </div>
+  </div>
+
+  <!-- ============ ADD WIDGET MODAL ============ -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <h3>
+        Add Widgets ✦
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </h3>
+      <div class="add-widget-list" id="add-widget-list"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
